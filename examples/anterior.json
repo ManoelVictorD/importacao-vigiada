@@ -1,0 +1,36 @@
+{
+  "pacote": "biblioteca-exemplo",
+  "workflow": {
+    "repositorio": "exemplo/biblioteca-exemplo",
+    "ref": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "gatilho": "push",
+    "permissoes": "contents: read, id-token: write",
+    "revisor": "mantenedora-exemplo",
+    "ambiente_protegido": true,
+    "publicador": "workflow-publicacao"
+  },
+  "assinatura": {
+    "presente": true,
+    "verificada": true
+  },
+  "metadados": {
+    "autor": "Equipe Exemplo",
+    "homepage": "https://github.com/exemplo/biblioteca-exemplo",
+    "dependencias": []
+  },
+  "versao": "1.4.0",
+  "arquivos": [
+    {
+      "caminho": "biblioteca_exemplo/__init__.py",
+      "conteudo": "\"\"\"Biblioteca de exemplo.\"\"\"\n\n__version__ = \"1.4.0\"\n"
+    },
+    {
+      "caminho": "biblioteca_exemplo/calculo.py",
+      "conteudo": "def somar(a, b):\n    return a + b\n"
+    },
+    {
+      "caminho": "README.md",
+      "conteudo": "# biblioteca-exemplo\n\nDocumentação em https://github.com/exemplo\n"
+    }
+  ]
+}

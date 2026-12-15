@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importação Vigiada — assinatura válida não prova release limpa</title>
+<meta name="description" content="Compare a release nova de um pacote com a anterior e bloqueie a atualização com explicação em pt-BR: código na importação, .pth, binário e domínio novos, workflow sem revisor. Análise estática local, nada sai do navegador.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='%233B1F4E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23F4EAD8' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="selo" aria-hidden="true">V</div>
+  <div>
+    <h1>Importação <span class="destaque">Vigiada</span></h1>
+    <p class="subtitulo">Em 09/12/2026 o pyxcp 0.31.1 saiu <strong>assinado pelo workflow legítimo</strong> do PyPI e executava código malicioso na importação. Assinatura prova quem publicou — não prova que o conteúdo é limpo. Aqui você compara a release nova com a anterior e recebe o carimbo: liberar, revisar ou bloquear, explicado em pt-BR.</p>
+  </div>
+  <div class="selo-estado">100% local · connect-src 'none'</div>
+</header>
+
+<main>
+  <section class="coluna" aria-labelledby="titulo-cenarios">
+    <h2 id="titulo-cenarios">1 · Cenários sintéticos</h2>
+    <p class="explicacao">Releases fictícias e inertes (domínio <code>.invalid</code>), no padrão do caso real. Nada é baixado nem executado: a análise é estática, sobre o texto dos manifestos.</p>
+    <div class="acoes">
+      <button type="button" data-cenario="suspeita">Release suspeita (padrão pyxcp)</button>
+      <button type="button" data-cenario="revisao" class="secundario">Release para revisão</button>
+      <button type="button" data-cenario="limpa" class="secundario">Release limpa</button>
+    </div>
+    <label class="rotulo" for="anterior">Manifesto da release anterior (JSON)</label>
+    <textarea id="anterior" rows="12" maxlength="200000" spellcheck="false"></textarea>
+    <label class="rotulo" for="nova">Manifesto da release nova (JSON)</label>
+    <textarea id="nova" rows="12" maxlength="200000" spellcheck="false"></textarea>
+    <div class="acoes">
+      <button id="botao-comparar" type="button">Comparar e carimbar</button>
+    </div>
+    <p class="nota" id="nota-entrada" role="status"></p>
+  </section>
+
+  <section class="coluna" aria-labelledby="titulo-veredito">
+    <h2 id="titulo-veredito">2 · Veredito</h2>
+    <div id="veredito"><p class="explicacao">Escolha um cenário ou cole dois manifestos e compare. O veredito pesa o que mudou no conteúdo e no caminho de publicação — a assinatura, mesmo válida, nunca reduz a pontuação.</p></div>
+    <div id="achados"></div>
+    <div class="acoes">
+      <button id="botao-md" type="button" class="secundario">Baixar relatório Markdown</button>
+      <button id="botao-json" type="button" class="secundario">Baixar JSON</button>
+    </div>
+    <p class="nota" id="nota-exportar" role="status"></p>
+    <h3>Regras aplicadas</h3>
+    <ul class="regras">
+      <li><strong>R01</strong> arquivo .pth executável · <strong>R02</strong> código novo na importação</li>
+      <li><strong>R03</strong> binário novo · <strong>R04</strong> domínio/IP novo</li>
+      <li><strong>R05</strong> workflow sem revisor/proteção, ref mutável, publicador trocado</li>
+      <li><strong>R07–R13</strong> build/entry point, ofuscação, chamada perigosa, credencial, mesma versão, dependência nova</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Importação Vigiada · automação de portão de atualização com análise estática local · a demo roda 100% no navegador, sem chamada externa · <a href="https://github.com/ManoelVictorD/importacao-vigiada">código no GitHub</a></p>
+  <p class="rodape-pilares">IA Aplicada · Dados · Cloud · LGPD · Cybersecurity</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
