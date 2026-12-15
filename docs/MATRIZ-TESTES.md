@@ -19,10 +19,10 @@ inexistente — nunca por improbabilidade.
 | Segurança DAST | ZAP baseline semanal contra a demo publicada |
 | Segurança SCA | pip-audit, Trivy fs, Socket Firewall, Dependabot com cooldown |
 | Segurança secret | Gitleaks histórico + trava A51, TruffleHog verified,unknown |
-| Fuzz | entradas malformadas: JSON inválido, sintaxe quebrada, zip/tar inválidos em teste |
+| Fuzz | Job de fuzz no CI (`.github/workflows/fuzz.yml`, Atheris, harness `fuzz/fuzz_leitura.py`, corpus em `fuzz/corpus/`, 5000 runs) sobre manifesto JSON/zip/tar; entradas malformadas também em teste (A46, 15/12/2026) |
 | Pentest | revisão adversarial do analisador: traversal, link, bomba de tamanho |
-| Mutação | N/A registrado — regras cobertas por pares positivo/negativo por regra |
-| Property-based | N/A registrado — diff determinístico coberto por cenários e casos-limite |
+| Mutação | GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — superfície existe; pares positivo/negativo por regra são evidência parcial, não N/A (A65, 15/12/2026) |
+| Property-based | GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — superfície existe; cenários/casos-limite são evidência parcial, não N/A (A65, 15/12/2026) |
 | Snapshot | relatórios texto/MD/JSON/HTML conferidos por conteúdo nos testes |
 | Compatibilidade | Python 3.12+; demo sem recurso externo, navegadores modernos |
 | Responsivo/dispositivo | layout em uma coluna abaixo de 56rem |
@@ -39,7 +39,7 @@ inexistente — nunca por improbabilidade.
 | Usabilidade | veredito em carimbo + o que mudou/por que importa/o que fazer |
 | LGPD | nenhum dado pessoal coletado; nada sai da máquina (connect-src 'none') |
 | Firmware/HIL | N/A — sem hardware nem firmware |
-| Console silencioso (A39) | job de CI + leitura real do console; sem console.* nem rede na demo |
+| Console silencioso (A39) | job de CI com grep estático (trava extra) + leitura real do console no Chromium headless (`scripts/console_check.py`, interação cenário+comparar); sem console.* nem rede na demo (15/12/2026) |
 | Actions/lockfile | Actions por SHA + actions.lock verificado no CI (zizmor) |
 | Canário A49 | URL no README + THREAT-MODEL + workflow canary-trava, nunca acessada |
 | Build/lint | ruff check + format, bandit, node --check na demo |
@@ -47,3 +47,5 @@ inexistente — nunca por improbabilidade.
 | Dependency review | PR com dependência HIGH/CRITICAL bloqueado |
 
 Total de camadas mapeadas: 40.
+
+SBOM CycloneDX (A25): job `sbom` no CI gera `sbom.cdx.json` do lockfile e publica como artefato (15/12/2026).
