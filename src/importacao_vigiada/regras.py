@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import ast
 import re
-from urllib.parse import urlparse
 
 from .modelos import Achado, Release, Veredito
 
@@ -34,7 +33,7 @@ DOMINIOS_CONHECIDOS = {
     "readthedocs.io",
     "docs.python.org",
 }
-PADRAO_URL = re.compile(r"https?://[^\s\"'<>)\]]+")
+PADRAO_URL = re.compile(r"https?://([^\s\"'<> )\]/:]+)")
 PADRAO_IP = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 PADRAO_BASE64_LONGO = re.compile(r"[A-Za-z0-9+/=]{120,}")
 
@@ -76,12 +75,7 @@ def _nome(caminho: str) -> str:
 
 
 def dominios_do_texto(texto: str) -> set[str]:
-    dominios: set[str] = set()
-    for url in PADRAO_URL.findall(texto):
-        host = urlparse(url.rstrip(".,;")).hostname
-        if host:
-            dominios.add(host.lower())
-    return dominios
+    return {host.rstrip(".,;").lower() for host in PADRAO_URL.findall(texto)}
 
 
 def _chamadas_no_codigo(texto: str) -> set[str]:
