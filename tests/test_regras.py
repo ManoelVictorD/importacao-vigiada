@@ -340,3 +340,11 @@ def test_achado_explica_em_ptbr():
     v = comparar(exemplos.anterior(), exemplos.nova_suspeita())
     for achado in v.achados:
         assert achado.o_que_mudou and achado.por_que_importa and achado.o_que_fazer
+
+# Elevação onda 9: teste que mata o mutante dirigido de ordenação.
+def test_achados_ordenados_por_severidade_critico_primeiro():
+    v = comparar(exemplos.anterior(), exemplos.nova_suspeita())
+    ordem = {"critico": 0, "alto": 1, "medio": 2, "baixo": 3}
+    severidades = [ordem[a.severidade] for a in v.achados]
+    assert severidades == sorted(severidades)
+    assert v.achados[0].severidade == "critico"
