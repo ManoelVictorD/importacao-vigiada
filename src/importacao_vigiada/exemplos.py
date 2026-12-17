@@ -9,10 +9,12 @@ importação — com domínio ``.example`` e comandos fictícios.
 
 from __future__ import annotations
 
+from typing import Any
+
 from .leitura import release_de_manifesto
 from .modelos import Release
 
-_BASE = {
+_BASE: dict[str, Any] = {
     "pacote": "biblioteca-exemplo",
     "workflow": {
         "repositorio": "exemplo/biblioteca-exemplo",

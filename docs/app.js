@@ -327,3 +327,4 @@ document.getElementById("botao-json").addEventListener("click", function () {
 });
 
 carregarCenario("suspeita");
+document.getElementById("estado-carregando")?.remove();
