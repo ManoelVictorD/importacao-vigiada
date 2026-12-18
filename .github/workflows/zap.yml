@@ -30,4 +30,5 @@ jobs:
         with:
           target: https://manoelvictord.github.io/importacao-vigiada/
           fail_action: true
+          rules_file_name: '.zap/rules.tsv'
           allow_issue_writing: false
