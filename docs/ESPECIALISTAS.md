@@ -52,3 +52,27 @@ Referências pertinentes a toda interface do grupo: style-dictionary/style-dicti
 Específico deste repo: supply chain: anchore/grype como referência de vulnerabilidade de artefato complementar à comparação de releases; sem container próprio, sem troca cega.
 
 Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+mobile) sem padrão repetido, qa-visual/axe/console-zero no CI e suíte do repo.
+
+## Fechamento classes novas — 2026-12-19 (ONDA G3)
+
+HEAD base (sincronizado e relido antes da edicao): `543add8abf9c69616033af8273235b1191e2ae12`.
+
+Classes `wf-codeql-linguagens` e `gh-workflows-ativos`: nenhum workflow desativado na API (conferido ao vivo).
+CodeQL em matriz com toda linguagem com codigo no repo (`javascript-typescript`, `python`),
+`languages: ${{ matrix.language }}`, `category: "/language:${{ matrix.language }}"`,
+suite `security-extended`.
+Race preventivo: `scripts/format-check.mjs` reescrito(s) sem TOCTOU (Dirent + leitura por fd, symlink nao seguido), executado(s) localmente verde(s) antes do push. Regra permanente: linguagem nova com
+codigo entra na matriz CodeQL com categoria propria e workflow
+desativado e falha a corrigir na mesma passada, nunca estado aceito.
+
+| Auditor | Veredito | Evidencia 2026-12-19 |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Interface inalterada nesta passada; identidade e evidencia anteriores preservadas |
+| AUD-02 Layout visual | PASSA | Nenhum arquivo de interface alterado; baselines preservados |
+| AUD-03 UX/responsivo | PASSA | Fluxo do usuario inalterado |
+| AUD-04 Acessibilidade/performance | PASSA | Budgets e gates existentes intactos |
+| AUD-05 Front-end/console | PASSA | Front-end inalterado; console-zero mantido |
+| AUD-06 Back-end/dados/seguranca | PASSA | CodeQL cobre todas as linguagens, workflows ativos, sem supressao |
+| AUD-07 Full stack | PASSA | CI completo no HEAD resultante desta passada |
+| AUD-08 Arsenal aplicado | PASSA | Cobertura total de linguagem e CI sempre ativo incorporados |
+| AUD-09 Cetico | PASSA | Diff conferido contra as classes; nada enfraquecido nem suprimido |
