@@ -7,6 +7,10 @@
 **Demo ao vivo:** https://manoelvictord.github.io/importacao-vigiada/
 (roda inteira no navegador; a CSP da página impõe `connect-src 'none'`)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Em 09/12/2026, o **pyxcp 0.31.1** saiu no PyPI **assinado pelo workflow
