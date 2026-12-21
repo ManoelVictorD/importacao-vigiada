@@ -112,3 +112,28 @@ table{display:block;max-width:100%;overflow-x:auto}
 @media (prefers-reduced-motion: reduce) {
   .estado-carregando .skeleton { animation: none; }
 }
+
+/* AUD-02 21/12/2026: em 320px o bloco do título (112-354px) estourava
+   a página: o flex do topo não deixava o título encolher abaixo do
+   min-content e o h1 fixo de 2.6rem não cabia ao lado do selo. */
+.topo > div { min-width: 0; }
+h1 { overflow-wrap: break-word; }
+@media (max-width: 22.5rem) {
+  .topo { gap: 0.75rem; padding: 1.5rem 1rem 1.25rem; }
+  .selo { width: 3rem; height: 3rem; font-size: 1.7rem; }
+  h1 { font-size: clamp(1.55rem, 9vw, 2.1rem); }
+  .subtitulo { font-size: 1rem; }
+  main { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* AUD-04 CLS 21/12/2026: CLS 0,108 no tablet e 0,070 no celular —
+   o skeleton dentro da grade empurrava as seções e a remoção dele
+   deslocava SECTION.coluna. O estado carregando vira camada sobre o
+   conteúdo (fora do fluxo), sem empurrar nem puxar seção alguma. */
+main { position: relative; }
+.estado-carregando {
+  position: absolute; top: 1.5rem; left: 1.25rem; right: 1.25rem;
+  z-index: 2; margin: 0; background: var(--papel-claro);
+  border: 1.5px solid var(--linha); border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(59, 31, 78, 0.18);
+}
