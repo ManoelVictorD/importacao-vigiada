@@ -17,6 +17,17 @@ def test_sem_innerhtml_dinamico_no_dashboard():
         assert "dangerouslySetInnerHTML" not in codigo, arquivo
 
 
+def test_sem_funcao_perigosa_real_no_dashboard():
+    """Compensacao da regra ZAP 10110 (20/12/2026): a unica ocorrencia
+    de eval no dashboard e a chave de padrao de deteccao no dicionario
+    CHAMADAS (texto analisado, nunca executado). Chamada real de
+    eval/Function reprova aqui, mesmo com o IGNORE no ZAP."""
+    codigo = (RAIZ / "docs" / "app.js").read_text()
+    assert not re.search(r"(?<![\w\"'])eval\s*\(", codigo)
+    assert not re.search(r"\bFunction\s*\(", codigo)
+    assert not re.search(r"\bsetTimeout\s*\(\s*[\"']", codigo)
+
+
 def test_sem_monolito_de_ui():
     for arquivo in UI:
         linhas = arquivo.read_text().count("\n") + 1
