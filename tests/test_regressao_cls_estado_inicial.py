@@ -10,9 +10,7 @@ ao que o script re-renderiza; conteudo presente sem JavaScript.
 
 from pathlib import Path
 
-HTML = (Path(__file__).resolve().parents[1] / "docs/index.html").read_text(
-    encoding="utf-8"
-)
+HTML = (Path(__file__).resolve().parents[1] / "docs/index.html").read_text(encoding="utf-8")
 
 
 def test_veredito_inicial_nasce_no_html():
