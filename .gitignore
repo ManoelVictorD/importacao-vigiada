@@ -21,3 +21,10 @@ relatorio.md
 relatorio.json
 relatorio.html
 visual-actual/
+
+# Caches de ferramenta em qualquer nivel (nunca versionar, fechamento 23/12/2026)
+**/.ruff_cache/
+**/.mypy_cache/
+**/.pytest_cache/
+**/__pycache__/
+**/.hypothesis/
