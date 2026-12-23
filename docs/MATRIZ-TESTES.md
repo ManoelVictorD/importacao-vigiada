@@ -21,8 +21,8 @@ inexistente — nunca por improbabilidade.
 | Segurança secret | Gitleaks histórico + trava A51, TruffleHog verified,unknown |
 | Fuzz | Job de fuzz no CI (`.github/workflows/fuzz.yml`, Atheris, harness `fuzz/fuzz_leitura.py`, corpus em `fuzz/corpus/`, 5000 runs) sobre manifesto JSON/zip/tar; entradas malformadas também em teste (A46, 15/12/2026) |
 | Pentest | revisão adversarial do analisador: traversal, link, bomba de tamanho |
-| Mutação | GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — superfície existe; pares positivo/negativo por regra são evidência parcial, não N/A (A65, 15/12/2026) |
-| Property-based | GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — superfície existe; cenários/casos-limite são evidência parcial, não N/A (A65, 15/12/2026) |
+| Mutação | evidência | mutação dirigida executando no CI (`.github/workflows/mutacao.yml` roda `scripts/mutation_check.py`, break 100%: 3 mutantes nomeados em `regras.py` mortos pela suíte alvo, 2026-12-23) |
+| Property-based | evidência | teste novo ESP-14 2026-12-23 em `tests/test_property_2026_12_23.py` rodando no CI: 800 casos gerados com semente fixa provando que a mesma release nunca bloqueia, `.pth` novo nunca melhora o veredito e bloqueia, achados saem ordenados por severidade e domínios extraídos são subconjunto idempotente do texto |
 | Snapshot | relatórios texto/MD/JSON/HTML conferidos por conteúdo nos testes |
 | Compatibilidade | Python 3.12+; demo sem recurso externo, navegadores modernos |
 | Responsivo/dispositivo | layout em uma coluna abaixo de 56rem |
@@ -76,5 +76,10 @@ Restante honesto: visual é screenshot desktop 1280×800 (tablet/mobile e
 estados completos do gate A94–A96 aguardam a liberação da pausa de
 design); performance é budget de bytes/load, não Lighthouse CI;
 mutação é dirigida (3 mutantes), não Stryker/mutmut exaustivo — ampliar
-é a próxima subida do ratchet. GAPs antigos da matriz seguem nomeados
-com dono/prazo acima.
+é a próxima subida do ratchet.
+
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23, mutação e property-based com teste executando no CI).
+
+## Resolução ESP-14 2026-12-23
+
+Linhas GAP fechadas nesta passada: 2 (Mutação com o gate dirigido do CI citado na linha e Property-based com teste novo executando no CI).

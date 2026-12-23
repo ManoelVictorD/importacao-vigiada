@@ -137,3 +137,36 @@ main { position: relative; }
   border: 1.5px solid var(--linha); border-radius: 0.5rem;
   box-shadow: 0 0.5rem 1.5rem rgba(59, 31, 78, 0.18);
 }
+
+/* Cores forcadas (ESP-16, 2026-12-23): o selo de estado e a severidade do achado nao dependem so da cor do carimbo.
+   A paleta autoral sai e entram cores do sistema; estado e foco
+   nunca dependem so de cor ou sombra, e o ajuste de cor forcada
+   nunca e desligado. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-pressed="true"], [aria-current] {
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 2px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+  mark { background: Highlight; color: HighlightText; }
+  .selo, .selo-estado { border: 1px solid CanvasText; box-shadow: none; }
+  .destaque { outline: 2px solid Highlight; outline-offset: 1px; }
+  .achado { border: 1px solid CanvasText; }
+  .achado.critico { border: 3px double Highlight; }
+  .achado.alto { border: 2px solid Highlight; }
+  .achado.medio { border: 1px dashed CanvasText; }
+  .estado-carregando { border: 1px dashed CanvasText; }
+  .estado-carregando .skeleton { background: GrayText;
+    border: 1px solid CanvasText; }
+}
