@@ -49,8 +49,22 @@
 
   <section class="coluna" aria-labelledby="titulo-veredito">
     <h2 id="titulo-veredito">2 · Veredito</h2>
-    <div id="veredito"><p class="explicacao">Escolha um cenário ou cole dois manifestos e compare. O veredito pesa o que mudou no conteúdo e no caminho de publicação — a assinatura, mesmo válida, nunca reduz a pontuação.</p></div>
-    <div id="achados"></div>
+    <!-- Estado inicial pré-renderizado (AUD-04 CLS 23/12/2026): o cenário
+         suspeito que o script carrega ao abrir já nasce no HTML, com o
+         mesmo conteúdo e a mesma altura. Sem isto, o veredito e os
+         achados entravam depois da primeira pintura e empurravam
+         ações, regras e rodapé. O script re-renderiza idêntico. -->
+    <div id="veredito"><span class="carimbo bloquear">BLOQUEAR</span><p class="pontuacao">biblioteca-exemplo 1.4.0 → 1.4.1 · pontuação de risco: 270 · diff: 1 novo(s), 1 alterado(s), 0 removido(s)</p><p class="explicacao">Não atualize. Assinatura válida, quando existe, só prova quem publicou — não prova que o conteúdo é limpo.</p></div>
+    <div id="achados">
+      <article class="achado critico"><h4>[CRÍTICO · R01] Arquivo .pth executando código na inicialização</h4><p>O que mudou: biblioteca_exemplo_inicializa.pth tem linha de import executável.</p><p>Por que importa: .pth com import roda em toda inicialização do Python, antes do seu código.</p><p>O que fazer: Bloqueie a atualização e não instale.</p></article>
+      <article class="achado critico"><h4>[CRÍTICO · R10] Chamada nova que executa comando do sistema</h4><p>O que mudou: biblioteca_exemplo/__init__.py passou a chamar os.system.</p><p>Por que importa: Capacidade nova de executar/baixar/enviar é o que uma release comprometida precisa.</p><p>O que fazer: Sem explicação pública, bloqueie.</p></article>
+      <article class="achado critico"><h4>[CRÍTICO · R02] Código novo executando já na importação</h4><p>O que mudou: O __init__.py passou a chamar os.system ao importar.</p><p>Por que importa: Quem faz import executa isso na hora — foi assim no caso pyxcp 0.31.1, com assinatura válida.</p><p>O que fazer: Bloqueie a atualização.</p></article>
+      <article class="achado critico"><h4>[CRÍTICO · R02] Código novo executando já na importação</h4><p>O que mudou: O __init__.py passou a chamar urllib.request.urlopen ao importar.</p><p>Por que importa: Quem faz import executa isso na hora — foi assim no caso pyxcp 0.31.1, com assinatura válida.</p><p>O que fazer: Bloqueie a atualização.</p></article>
+      <article class="achado alto"><h4>[ALTO · R10] Chamada nova que baixa conteúdo da rede</h4><p>O que mudou: biblioteca_exemplo/__init__.py passou a chamar urllib.request.urlopen.</p><p>Por que importa: Capacidade nova de executar/baixar/enviar é o que uma release comprometida precisa.</p><p>O que fazer: Sem explicação pública, bloqueie.</p></article>
+      <article class="achado alto"><h4>[ALTO · R05] Publicação sem revisor e sem ambiente protegido</h4><p>O que mudou: A release saiu sem revisor humano e sem ambiente protegido.</p><p>Por que importa: Foi o desenho do caso pyxcp: workflow legítimo, assinatura válida e ninguém olhando o conteúdo.</p><p>O que fazer: Trate como não revisada e só libere com aprovação humana.</p></article>
+      <article class="achado medio"><h4>[MÉDIO · R04] Domínio novo aparecendo no código</h4><p>O que mudou: biblioteca_exemplo/__init__.py passou a citar coleta.exemplo.invalid.</p><p>Por que importa: Domínio novo é o destino típico de exfiltração e de segunda etapa.</p><p>O que fazer: Confira de quem é e por que entrou; sem explicação, bloqueie.</p></article>
+      <article class="achado medio"><h4>[MÉDIO · R05] Workflow a partir de referência mutável</h4><p>O que mudou: A referência é v1.4.1 (tag/branch), não um SHA completo.</p><p>Por que importa: Tag e branch podem ser movidas; o publicado pode não ser o revisado.</p><p>O que fazer: Peça publicação a partir de SHA com revisão.</p></article>
+    </div>
     <div class="acoes">
       <button id="botao-md" type="button" class="secundario">Baixar relatório Markdown</button>
       <button id="botao-json" type="button" class="secundario">Baixar JSON</button>

@@ -93,3 +93,38 @@ nomeado).
 | AUD-07 Full-stack/contratos | PASSA (mantido) | Suíte local verde; nenhum contrato alterado. |
 | AUD-08 Arsenal/referências | PASSA (mantido) | Referências e identidade registradas nas seções anteriores, preservadas. |
 | AUD-09 Cético independente | PASSA (mantido) | Medição repetida após a correção na largura que falhou e nas demais; segunda verificação da auditoria das 05:30 confere o resultado publicado. |
+
+## Auditoria especializada de 2026-12-23 (AUD-04, CLS do estado inicial)
+
+Erro medido localmente servindo o snapshot, sem interceptação: CLS de
+0,110 em 1024 px, acima do orçamento de 0,1, com a lista de regras, as
+ações de download e o título das regras deslocando. Na remedição da
+correção, o mesmo deslocamento apareceu em 1280 px com CLS de 0,107 e
+em 1440 px com 0,084. Nas demais larguras o CLS era 0.
+
+Causa provada: o cenário suspeito que abre com a página era
+renderizado pelo JavaScript depois da primeira pintura. O veredito e
+os oito achados expandiam a coluna do veredito sem espaço reservado e
+empurravam tudo o que vinha abaixo. O esqueleto de carregamento já
+estava fora do fluxo desde 21/12/2026 e não era a causa.
+
+Correção na causa: o veredito BLOQUEAR, a pontuação e os oito achados
+do cenário inicial foram pré-renderizados no HTML, idênticos ao que o
+script re-renderiza ao abrir. Identidade visual e funcionalidade
+preservadas. O conteúdo inicial está presente sem JavaScript: o texto
+visível sem script passou de 1.444 para 3.803 caracteres. Regressão
+nomeada pelo erro em `tests/test_regressao_cls_estado_inicial.py`.
+
+Re-verificação local servindo a pasta da interface, nas dez larguras
+da matriz (320, 390, 430, 768, 1024, 1280, 1440 e 1920 px, celular em
+paisagem 844x390 e tablet em paisagem 1024x768): CLS de 0,000 em
+todas, antes 0,110 em 1024 px, 0,107 em 1280 px e 0,084 em 1440 px.
+Overflow horizontal zero em todas, axe sem violações critical ou
+serious em 390, 768 e 1440 px e console sem erro.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-04 Acessibilidade e performance visual | PASSA | CLS local de 0,110 para 0,000 em 1024 px e 0,000 nas dez larguras; axe sem critical ou serious em 390, 768 e 1440 px. |
+| AUD-02 Layout visual | PASSA | Overflow horizontal zero nas dez larguras; composição e identidade inalteradas. |
+| AUD-05 Front-end e console | PASSA | Console sem erro na re-verificação; regressão `tests/test_regressao_cls_estado_inicial.py`. |
+| AUD-09 Cético independente | PASSA | Remedição após a correção nas dez larguras, incluindo as que falhavam, com CLS de 0,000. |
