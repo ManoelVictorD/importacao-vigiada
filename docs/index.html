@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Importação Vigiada — assinatura válida não prova release limpa</title>
+<title>Importação Vigiada: assinatura válida não prova release limpa</title>
 <meta name="description" content="Compare a release nova de um pacote com a anterior e bloqueie a atualização com explicação em pt-BR: código na importação, .pth, binário e domínio novos, workflow sem revisor. Análise estática local, nada sai do navegador.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='%233B1F4E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='bold' font-size='30' fill='%23F4EAD8' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
 <link rel="stylesheet" href="elevacao-a11y.css">
-<meta property="og:title" content="Importação Vigiada — assinatura válida não prova release limpa">
-<meta property="og:description" content="Importação Vigiada — assinatura válida não prova release limpa">
+<meta property="og:title" content="Importação Vigiada: assinatura válida não prova release limpa">
+<meta property="og:description" content="Importação Vigiada: assinatura válida não prova release limpa">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#111827">
@@ -22,7 +22,7 @@
   <div class="selo" aria-hidden="true">V</div>
   <div>
     <h1>Importação <span class="destaque">Vigiada</span></h1>
-    <p class="subtitulo">Em 09/12/2026 o pyxcp 0.31.1 saiu <strong>assinado pelo workflow legítimo</strong> do PyPI e executava código malicioso na importação. Assinatura prova quem publicou — não prova que o conteúdo é limpo. Aqui você compara a release nova com a anterior e recebe o carimbo: liberar, revisar ou bloquear, explicado em pt-BR.</p>
+    <p class="subtitulo">Em 09/12/2026 o pyxcp 0.31.1 saiu <strong>assinado pelo workflow legítimo</strong> do PyPI e executava código malicioso na importação. Assinatura prova quem publicou, não prova que o conteúdo é limpo. Aqui você compara a release nova com a anterior e recebe o carimbo: liberar, revisar ou bloquear, explicado em pt-BR.</p>
   </div>
   <div class="selo-estado">100% local · connect-src 'none'</div>
 </header>
@@ -54,12 +54,12 @@
          mesmo conteúdo e a mesma altura. Sem isto, o veredito e os
          achados entravam depois da primeira pintura e empurravam
          ações, regras e rodapé. O script re-renderiza idêntico. -->
-    <div id="veredito"><span class="carimbo bloquear">BLOQUEAR</span><p class="pontuacao">biblioteca-exemplo 1.4.0 → 1.4.1 · pontuação de risco: 270 · diff: 1 novo(s), 1 alterado(s), 0 removido(s)</p><p class="explicacao">Não atualize. Assinatura válida, quando existe, só prova quem publicou — não prova que o conteúdo é limpo.</p></div>
+    <div id="veredito"><span class="carimbo bloquear">BLOQUEAR</span><p class="pontuacao">biblioteca-exemplo 1.4.0 → 1.4.1 · pontuação de risco: 270 · diff: 1 novo(s), 1 alterado(s), 0 removido(s)</p><p class="explicacao">Não atualize. Assinatura válida, quando existe, só prova quem publicou, não prova que o conteúdo é limpo.</p></div>
     <div id="achados">
       <article class="achado critico"><h4>[CRÍTICO · R01] Arquivo .pth executando código na inicialização</h4><p>O que mudou: biblioteca_exemplo_inicializa.pth tem linha de import executável.</p><p>Por que importa: .pth com import roda em toda inicialização do Python, antes do seu código.</p><p>O que fazer: Bloqueie a atualização e não instale.</p></article>
       <article class="achado critico"><h4>[CRÍTICO · R10] Chamada nova que executa comando do sistema</h4><p>O que mudou: biblioteca_exemplo/__init__.py passou a chamar os.system.</p><p>Por que importa: Capacidade nova de executar/baixar/enviar é o que uma release comprometida precisa.</p><p>O que fazer: Sem explicação pública, bloqueie.</p></article>
-      <article class="achado critico"><h4>[CRÍTICO · R02] Código novo executando já na importação</h4><p>O que mudou: O __init__.py passou a chamar os.system ao importar.</p><p>Por que importa: Quem faz import executa isso na hora — foi assim no caso pyxcp 0.31.1, com assinatura válida.</p><p>O que fazer: Bloqueie a atualização.</p></article>
-      <article class="achado critico"><h4>[CRÍTICO · R02] Código novo executando já na importação</h4><p>O que mudou: O __init__.py passou a chamar urllib.request.urlopen ao importar.</p><p>Por que importa: Quem faz import executa isso na hora — foi assim no caso pyxcp 0.31.1, com assinatura válida.</p><p>O que fazer: Bloqueie a atualização.</p></article>
+      <article class="achado critico"><h4>[CRÍTICO · R02] Código novo executando já na importação</h4><p>O que mudou: O __init__.py passou a chamar os.system ao importar.</p><p>Por que importa: Quem faz import executa isso na hora, foi assim no caso pyxcp 0.31.1, com assinatura válida.</p><p>O que fazer: Bloqueie a atualização.</p></article>
+      <article class="achado critico"><h4>[CRÍTICO · R02] Código novo executando já na importação</h4><p>O que mudou: O __init__.py passou a chamar urllib.request.urlopen ao importar.</p><p>Por que importa: Quem faz import executa isso na hora, foi assim no caso pyxcp 0.31.1, com assinatura válida.</p><p>O que fazer: Bloqueie a atualização.</p></article>
       <article class="achado alto"><h4>[ALTO · R10] Chamada nova que baixa conteúdo da rede</h4><p>O que mudou: biblioteca_exemplo/__init__.py passou a chamar urllib.request.urlopen.</p><p>Por que importa: Capacidade nova de executar/baixar/enviar é o que uma release comprometida precisa.</p><p>O que fazer: Sem explicação pública, bloqueie.</p></article>
       <article class="achado alto"><h4>[ALTO · R05] Publicação sem revisor e sem ambiente protegido</h4><p>O que mudou: A release saiu sem revisor humano e sem ambiente protegido.</p><p>Por que importa: Foi o desenho do caso pyxcp: workflow legítimo, assinatura válida e ninguém olhando o conteúdo.</p><p>O que fazer: Trate como não revisada e só libere com aprovação humana.</p></article>
       <article class="achado medio"><h4>[MÉDIO · R04] Domínio novo aparecendo no código</h4><p>O que mudou: biblioteca_exemplo/__init__.py passou a citar coleta.exemplo.invalid.</p><p>Por que importa: Domínio novo é o destino típico de exfiltração e de segunda etapa.</p><p>O que fazer: Confira de quem é e por que entrou; sem explicação, bloqueie.</p></article>
@@ -75,7 +75,7 @@
       <li><strong>R01</strong> arquivo .pth executável · <strong>R02</strong> código novo na importação</li>
       <li><strong>R03</strong> binário novo · <strong>R04</strong> domínio/IP novo</li>
       <li><strong>R05</strong> workflow sem revisor/proteção, ref mutável, publicador trocado</li>
-      <li><strong>R07–R13</strong> build/entry point, ofuscação, chamada perigosa, credencial, mesma versão, dependência nova</li>
+      <li><strong>R07 a R13</strong> build/entry point, ofuscação, chamada perigosa, credencial, mesma versão, dependência nova</li>
     </ul>
   </section>
 </main>

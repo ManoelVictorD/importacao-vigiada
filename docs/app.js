@@ -144,7 +144,7 @@ function comparar(anterior, nova) {
           if (nome === "__init__.py") {
             add("R02", "critico", "Código novo executando já na importação",
               "O __init__.py passou a chamar " + chamada + " ao importar.",
-              "Quem faz import executa isso na hora — foi assim no caso " +
+              "Quem faz import executa isso na hora, foi assim no caso " +
                 "pyxcp 0.31.1, com assinatura válida.",
               "Bloqueie a atualização.");
           }
@@ -243,7 +243,7 @@ function renderizar(v) {
     " alterado(s), " + v.removidos.length + " removido(s)"));
   const explicacao = v.decisao === "BLOQUEAR"
     ? "Não atualize. Assinatura válida, quando existe, só prova quem " +
-      "publicou — não prova que o conteúdo é limpo."
+      "publicou, não prova que o conteúdo é limpo."
     : v.decisao === "REVISAR"
       ? "Não atualize no automático: uma pessoa precisa olhar o diff e aprovar."
       : "Nenhuma mudança de risco nesta comparação. Atualize com registro.";
@@ -272,7 +272,7 @@ function lerManifestos() {
     nota.textContent = "";
     return { anterior: anterior, nova: nova };
   } catch (erro) {
-    nota.textContent = "JSON inválido em um dos manifestos — confira vírgulas e aspas.";
+    nota.textContent = "JSON inválido em um dos manifestos, confira vírgulas e aspas.";
     return null;
   }
 }
@@ -309,7 +309,7 @@ document.getElementById("botao-comparar").addEventListener("click", function () 
 document.getElementById("botao-md").addEventListener("click", function () {
   if (!ultimoVeredito) { return; }
   const v = ultimoVeredito;
-  let md = "# Importação Vigiada — " + v.pacote + " " + v.versao_anterior +
+  let md = "# Importação Vigiada, " + v.pacote + " " + v.versao_anterior +
     " → " + v.versao_nova + "\n\n**Veredito: " + v.decisao + "** (pontuação " +
     v.pontuacao + ")\n\n## Achados\n\n";
   v.achados.forEach(function (a) {
