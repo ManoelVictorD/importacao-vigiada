@@ -91,18 +91,14 @@ Regras gratuitas do registro público, sem conta paga. Evidência: job
 
 ## A187 em 28/12/2026: ESP-08 a ESP-14
 
-Passada diária sobre o comparação local de releases de pacote antes da atualização, base lida antes da aplicação e
-HEAD remoto conferido antes do push. ESP-08 N/A nomeado: nenhum Electron
-real neste repo, dependência nem empacotamento de desktop, molde em
-documentação não é superfície. ESP-09 N/A nomeado: nenhum firmware nem
-dispositivo neste repo, nenhuma interface de rede ou depuração de
-dispositivo para desativar. ESP-10 N/A fundamentado: CLI Python de execução curta e demonstração estática, sem processo residente, decisão com números próprios e gatilho em docs/SLO.md. ESP-11 N/A nomeado: busca no código
-não achou redirecionamento controlado por parâmetro ou entrada; o único
-destino de navegação programática, quando existe, é a própria página no
-frame-buster, sem destino externo vindo de entrada. ESP-12 PASSA:
-docs/BUILD-CONFIG.md novo, amarrado aos 14 workflows reais e
-às ferramentas neles presentes, com achados triados. ESP-13 PASSA:
-encarregado pelo tratamento indicado no PRIVACY.md a partir do fluxo
-real, pelo canal já existente no projeto. ESP-14 PASSA: teste novo
-baseado em lista de verificação sobre veredito liberar, revisar ou bloquear da comparação de releases, com lista e cobertura
-declaradas no próprio teste e rodando na suíte do repo.
+Nesta passada o objeto foi a comparação de releases que nunca executa o
+artefato analisado. Sem Electron empacotado, ESP-08 é N/A nomeado; sem
+dispositivo ou firmware, ESP-09 também. A CLI termina ao fim da análise
+e a demonstração é estática, então ESP-10 ficou como decisão numerada
+no docs/SLO.md, com gatilho para quando nascer processo residente.
+Nenhum parâmetro comanda destino de navegação (ESP-11 N/A, busca feita
+no código). O que foi aplicado: configuração de construção aprovada em
+docs/BUILD-CONFIG.md conforme os workflows do repo (ESP-12),
+encarregado no PRIVACY.md a partir do fluxo local de manifestos
+(ESP-13) e lista de verificação dos três vereditos em teste novo
+(ESP-14).
