@@ -102,3 +102,27 @@ docs/BUILD-CONFIG.md conforme os workflows do repo (ESP-12),
 encarregado no PRIVACY.md a partir do fluxo local de manifestos
 (ESP-13) e lista de verificação dos três vereditos em teste novo
 (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+Vereditos da passada, um por prática:
+
+- ESP-15, N/A justificado: varredura de img, picture e imagem de fundo
+  na página não encontrou raster de conteúdo; o visual é vetor, tabela
+  e texto, e a captura da interface fica no README. Não há superfície
+  para declarar srcset nem sizes.
+- ESP-16, PASSA: a página única já abre com título descritivo que
+  resume a tese do produto, assinatura válida não prova release limpa.
+- ESP-17, PASSA: os dois unrouteAll da QA visual que engoliam a falha
+  agora declaram no lugar por que a limpeza pode não ter rota para
+  remover; o arquivo ilegível do check-links ganhou a mesma declaração.
+- ESP-18, PASSA: nasceu o .env.example com CHROME_PATH,
+  CHROMIUM_EXECUTABLE e CI, nenhum valor real; o .gitignore passou a
+  proteger .env e variantes, com exceção apenas para o exemplo.
+- ESP-19, PASSA conferido: dependency-review.yml roda só em
+  pull_request, com fail-on-severity high e action por SHA completo.
+- ESP-20, PASSA: o docs/SLO.md ganhou o critério de chamado deste
+  domínio, ligado a release adulterada que passa pela assinatura.
+- ESP-21, N/A justificado: não há treino nem serviço de modelo; as
+  regras de verificação são determinísticas e a menção a LLM no código
+  é texto de regra sobre conteúdo importado, não inferência executada.

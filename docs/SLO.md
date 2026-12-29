@@ -19,3 +19,16 @@ código morto. Gatilho de revisão: ao nascer servidor, daemon, worker ou
 transporte residente, o encerramento gracioso com parada de aceite,
 drenagem e prazo declarado entra no mesmo commit que cria o processo,
 com teste executável do sinal.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+O chamado a uma pessoa exige o trio completo ao mesmo tempo: pressa
+real, gesto possível na hora e dano que alguém de fora enxerga. Aqui,
+o trio se fecha quando uma release com assinatura válida mas conteúdo
+trocado atravessa a vigia e pode ser instalada por quem confia nela;
+quando a conferência de integridade passa a aprovar tudo, inclusive a
+fixture adulterada dos testes; ou quando a origem de um artefato some
+do registro e ninguém consegue dizer de onde ele veio. Atraso de
+espelho, fila de CI e aviso informativo de dependência não chamam
+ninguém: viram registro para a próxima revisão, porque transformar
+rotina em alarme ensina a equipe a ignorar o alarme de verdade.
